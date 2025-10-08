@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrubr.ai - AI-Powered Data Privacy</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6 0%, #10B981 50%, #6366F1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .scrubber-animation {
+            animation: scrub 2s ease-in-out infinite alternate;
+        }
+        @keyframes scrub {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(10px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Vanta.js Background -->
+    <div id="vanta-bg" class="fixed top-0 left-0 w-full h-full z-0"></div>
+
+    <!-- Main Content -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- Navigation -->
+        <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <div class="h-8 w-8 rounded-full bg-indigo-500 flex items-center justify-center">
+                                <i data-feather="shield" class="text-white"></i>
+                            </div>
+                            <span class="ml-2 text-xl font-bold text-gray-900">Scrubr<span class="text-indigo-500">.ai</span></span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-center space-x-4">
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-900 hover:text-indigo-600">Features</a>
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:text-indigo-600">How It Works</a>
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:text-indigo-600">Pricing</a>
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:text-indigo-600">API</a>
+                            <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:text-indigo-600">Docs</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Get Started
+                            <i data-feather="arrow-right" class="ml-1 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <main class="flex-grow flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
+                        <span class="gradient-text">Scrub sensitive data</span><br>
+                        before it reaches AI
+                    </h1>
+                    <p class="mt-6 max-w-3xl mx-auto text-xl text-gray-600">
+                        AI-embedded functionality that removes personal and confidential information from the prompts you send to AI systems.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <button class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Try Demo
+                            <i data-feather="play" class="ml-2 w-4 h-4"></i>
+                        </button>
+                        <button class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i data-feather="github" class="mr-2 w-4 h-4"></i>
+                            View on GitHub
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Features Section -->
+        <section class="py-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Protect what matters
+                    </h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-600 mx-auto">
+                        Scrubr.ai automatically detects and removes sensitive information before it's processed by AI models.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <!-- Feature 1 -->
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div>
+                                    <span class="inline-flex items-center justify-center p-3 bg-indigo-500 rounded-md shadow-lg">
+                                        <i data-feather="shield" class="h-6 w-6 text-white"></i>
+                                    </span>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">PII Detection</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    Identifies names, emails, phones, addresses, and other personally identifiable information.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div>
+                                    <span class="inline-flex items-center justify-center p-3 bg-green-500 rounded-md shadow-lg">
+                                        <i data-feather="credit-card" class="h-6 w-6 text-white"></i>
+                                    </span>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Financial Data</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    Scans for credit card numbers, bank accounts, and other financial identifiers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div>
+                                    <span class="inline-flex items-center justify-center p-3 bg-purple-500 rounded-md shadow-lg">
+                                        <i data-feather="key" class="h-6 w-6 text-white"></i>
+                                    </span>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Secure Replacement</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    Replaces sensitive data with secure tokens while maintaining context.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:text-center">
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        How Scrubr.ai Works
+                    </h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-600 lg:mx-auto">
+                        A seamless integration that protects your data without interrupting your workflow.
+                    </p>
+                </div>
+
+                <div class="mt-20">
+                    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-32">
+                        <div class="relative">
+                            <div class="relative overflow-hidden rounded-xl shadow-xl">
+                                <div class="h-64 bg-indigo-600 flex items-center justify-center">
+                                    <div class="text-center p-6">
+                                        <div class="inline-flex items-center justify-center p-4 rounded-full bg-white/20 backdrop-blur-sm">
+                                            <i data-feather="shield" class="h-10 w-10 text-white"></i>
+                                        </div>
+                                        <h3 class="mt-4 text-xl font-bold text-white">Before Scrubr.ai</h3>
+                                        <p class="mt-2 text-indigo-100">
+                                            "My credit card is 4111 1111 1111 1111 and my SSN is 123-45-6789"
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="h-64 bg-gray-50 flex items-center justify-center">
+                                    <div class="text-center p-6">
+                                        <div class="inline-flex items-center justify-center p-4 rounded-full bg-indigo-600/20 backdrop-blur-sm">
+                                            <i data-feather="check" class="h-10 w-10 text-indigo-600"></i>
+                                        </div>
+                                        <h3 class="mt-4 text-xl font-bold text-gray-900">After Scrubr.ai</h3>
+                                        <p class="mt-2 text-gray-600">
+                                            "My credit card is [REDACTED] and my SSN is [REDACTED]"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-12">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                        <span class="text-lg font-bold">1</span>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-900">Real-time Detection</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Scrubr.ai analyzes your prompts in real-time using advanced pattern matching and NLP.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                        <span class="text-lg font-bold">2</span>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-900">Secure Scrubbing</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Identified sensitive data is replaced with secure tokens that maintain context but remove risk.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                        <span class="text-lg font-bold">3</span>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-medium text-gray-900">Clean Output</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        The sanitized prompt is sent to your AI service, keeping your data private.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bg-indigo-700">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                    <span class="block">Ready to secure your AI interactions?</span>
+                    <span class="block text-indigo-200">Start using Scrubr.ai today.</span>
+                </h2>
+                <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0">
+                    <div class="inline-flex rounded-md shadow">
+                        <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50">
+                            Get Started
+                        </a>
+                    </div>
+                    <div class="ml-3 inline-flex rounded-md shadow">
+                        <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 bg-opacity-60 hover:bg-opacity-70">
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Product</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Features</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Integrations</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Pricing</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Company</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">About</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Blog</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Careers</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Resources</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Documentation</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Guides</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Support</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Community</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Privacy</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Terms</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Security</a></li>
+                            <li><a href="#" class="text-base text-gray-600 hover:text-indigo-500">Compliance</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-gray-200 pt-8">
+                    <p class="text-base text-gray-400 text-center">
+                        &copy; 2023 Scrubr.ai. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x7c3aed,
+            backgroundColor: 0xf9fafb,
+            points: 10.00,
+            maxDistance: 22.00,
+            spacing: 17.00
+        });
+
+        // Initialize feather icons
+        feather.replace();
+    </script>
+</body>
+</html>
